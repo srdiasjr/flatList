@@ -1,4 +1,5 @@
-import {View, StyleSheet} from 'react-native';
+import { View, StyleSheet, FlatList, Text, TouchableOpacity } from 'react-native';
+import { useRouter } from 'expo-router';
 
 const categorias = [
   {
@@ -52,13 +53,72 @@ const categorias = [
 ];
 
 
-export default function App() {
-    return (
 
-        <View></View>
-    );
+
+export default function App() {
+  const router = useRouter();
+  
+  return (
+    <View style={{ flex: 1, backgroundColor: '#1f1f1fff' }}>
+      <FlatList
+        data={categorias}
+        keyExtractor={(item) => item.id}
+        renderItem={(props) => renderCategoria(props, router)}
+      />
+    </View>
+  );
+}
+
+function renderCategoria({ item }: any, router: any) {
+  return (
+    <View style={styles.categorias}>
+      <Text style={styles.textos}>{item.titulo}</Text>
+      <FlatList
+        data={item.filmes}
+        horizontal
+        keyExtractor={(filme) => filme.id}
+        renderItem={({ item: filme }) => (
+          <TouchableOpacity 
+            onPress={() => router.push({
+              pathname: '/filme',
+              params: { filmId: filme.id, title: filme.titulo, cor: filme.cor }
+            })}
+          >
+            <View style={[styles.cardFilme, { backgroundColor: filme.cor }]}>
+              <Text style={styles.textoFilme}>{filme.titulo}</Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-       
+  categorias: {
+    backgroundColor: '#383838ff',
+    borderRadius: 20,
+    height: 250,
+    paddingTop: 5,
+    paddingHorizontal: 20,
+    justifyContent: 'flex-start',
+    marginTop: 30,
+    marginBottom: 70,
+
+  },
+  textos: {
+    color: '#ffffff',
+    fontSize: 20,
+    fontWeight: 'bold',
+    fontFamily: 'Arial',
+  },
+  cardFilme: {
+    width: 150,
+    height: 160,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    
+  },
+
 });
