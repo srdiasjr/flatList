@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
- 
+
 export default function TabLayout() {
   return (
     <Tabs
@@ -48,7 +48,7 @@ export default function TabLayout() {
           ),
         }}
       />
-    <Tabs.Screen
+      <Tabs.Screen
         name="filme"
         options={{
           title: "Filmes",
